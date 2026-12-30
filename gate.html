@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="is">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Private preview</title>
+<title>Forskoðun</title>
 <style>
 body { margin: 0; min-height: 100vh; display: grid; place-items: center; font: 16px system-ui, sans-serif; background: #F2EFEA; color: #111; }
 form { display: grid; gap: 12px; width: min(280px, 80vw); }
@@ -15,12 +15,12 @@ p { margin: 0; min-height: 1.4em; }
 </head>
 <body>
 <form id="form">
-  <label for="password">Password</label>
+  <label for="password">Lykilorð</label>
   <input id="password" type="password" autocomplete="current-password" required autofocus>
-  <button>Enter</button>
+  <button>Áfram</button>
   <p id="message" role="alert"></p>
 </form>
-<noscript>This page needs JavaScript.</noscript>
+<noscript>Þessi síða þarf JavaScript.</noscript>
 <script>
 const STORE = 'millilinanna-password';
 const form = document.getElementById('form');
@@ -40,16 +40,16 @@ async function unlock(password) {
 }
 
 async function open(password, remembered) {
-  message.textContent = 'Opening…';
+  message.textContent = 'Opna…';
   let html;
   try {
     html = await unlock(password);
   } catch (error) {
     if (error.name === 'OperationError') {
       try { localStorage.removeItem(STORE); } catch {}
-      message.textContent = remembered ? '' : 'Wrong password.';
+      message.textContent = remembered ? '' : 'Rangt lykilorð.';
     } else {
-      message.textContent = 'Could not load the page. Try again.';
+      message.textContent = 'Ekki tókst að sækja síðuna. Reyndu aftur.';
     }
     input.select();
     return;
