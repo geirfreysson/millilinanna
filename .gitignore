@@ -1,0 +1,9 @@
+# Only the encrypted site and the build script are public.
+*
+!.gitignore
+!.nojekyll
+!README.md
+!build.py
+!gate.html
+!index.html
+!site.enc
